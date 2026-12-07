@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pcap binary
+*.pdf binary
+*.zip binary
+*.docx binary
+*.png binary

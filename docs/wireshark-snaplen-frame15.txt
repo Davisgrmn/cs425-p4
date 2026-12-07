@@ -1,0 +1,106 @@
+Frame 15: 1514 bytes on wire (12112 bits), 96 bytes captured (768 bits)
+    Encapsulation type: Ethernet (1)
+    Arrival Time: Oct  4, 2026 10:00:00.097004000 MDT
+    UTC Arrival Time: Oct  4, 2026 16:00:00.097004000 UTC
+    Epoch Arrival Time: 1791129600.097004000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 0.000884000 seconds]
+    [Time delta from previous displayed frame: 0.000000000 seconds]
+    [Time since reference or first frame: 0.097004000 seconds]
+    Frame Number: 15
+    Frame Length: 1514 bytes (12112 bits)
+    Capture Length: 96 bytes (768 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: eth:ethertype:ip:tcp:http]
+Ethernet II, Src: 00:22:5f:4d:5e:6f, Dst: 00:16:3e:1a:2b:3c
+    Destination: 00:16:3e:1a:2b:3c
+        Address: 00:16:3e:1a:2b:3c
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: 00:22:5f:4d:5e:6f
+        Address: 00:22:5f:4d:5e:6f
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+Internet Protocol Version 4, Src: 64.233.169.105, Dst: 68.85.2.101
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 1500
+    Identification: 0x1f03 (7939)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 118
+    Protocol: TCP (6)
+    Header Checksum: 0xaf0c [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 64.233.169.105
+    Destination Address: 68.85.2.101
+Transmission Control Protocol, Src Port: 80, Dst Port: 49152, Seq: 1, Ack: 78, Len: 1460
+    Source Port: 80
+    Destination Port: 49152
+    [Stream index: 0]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 1460]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 2215467234
+    [Next Sequence Number: 1461    (relative sequence number)]
+    Acknowledgment Number: 78    (relative ack number)
+    Acknowledgment number (raw): 3127851098
+    0101 .... = Header Length: 20 bytes (5)
+    Flags: 0x010 (ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 0... = Push: Not set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······A····]
+    Window: 1050
+    [Calculated window size: 268800]
+    [Window size scaling factor: 256]
+    Checksum: 0xf96c [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    [Timestamps]
+        [Time since first frame in this TCP stream: 0.056794000 seconds]
+        [Time since previous frame in this TCP stream: 0.000884000 seconds]
+    [SEQ/ACK analysis]
+        [iRTT: 0.028302000 seconds]
+        [Bytes in flight: 1460]
+        [Bytes sent since last PSH flag: 1460]
+    TCP payload (1460 bytes)
+Hypertext Transfer Protocol
+    HTTP/1.1 200 OK\r\n
+        [Expert Info (Chat/Sequence): HTTP/1.1 200 OK\r\n]
+            [HTTP/1.1 200 OK\r\n]
+            [Severity level: Chat]
+            [Group: Sequence]
+        Response Version: HTTP/1.1
+        Status Code: 200
+        [Status Code Description: OK]
+        Response Phrase: OK
+    Content-Type: text/html\r\n
+    [HTTP response 1/1]
+    [Time since request: 0.028214000 seconds]
+    [Request in frame: 13]
+    [Request URI: /]
+[Packet size limited during capture: HTTP truncated]
+

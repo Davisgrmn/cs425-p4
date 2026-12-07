@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 APP_NAME ?= myapp
 # Default build type (debug, release, test)
-BUILD ?= test
+BUILD ?= release
 
 # Set the directories for build and source files
 TEST_DIR ?= tests
@@ -10,7 +10,7 @@ BUILD_BASE_DIR ?= build
 
 # Flags for hardening and security
 # https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html
-CFLAGS ?= -Wall -Wextra -O2 -fPIE -MMD -MP
+CFLAGS ?= -Wall -Wextra -O2 -fPIE
 CFLAGS += -Wformat -Wformat=2 -Wconversion -Wsign-conversion -Wimplicit-fallthrough
 CFLAGS += -fstack-protector-strong
 CFLAGS += -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-types -Werror=int-conversion
@@ -29,17 +29,20 @@ else ifeq ($(BUILD),debug)
   TARGET ?= $(BUILD_DIR)/$(APP_NAME)_d
 else ifeq ($(BUILD),test)
   CFLAGS := -g -O0 -DTEST -fprofile-arcs -ftest-coverage
-  LDFLAGS += -fprofile-arcs -ftest-coverage
+  LDFLAGS += -fprofile-arcs -ftest-coverage -Wl,--wrap=calloc
   BUILD_DIR := $(BUILD_BASE_DIR)/tests
   TEST_TARGET ?= $(BUILD_DIR)/$(APP_NAME)_t
 else ifeq ($(BUILD),debug-test)
   CFLAGS := -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address
-  LDFLAGS += -fsanitize=address
+  LDFLAGS += -fsanitize=address -Wl,--wrap=calloc
   BUILD_DIR := $(BUILD_BASE_DIR)/debug-test
   TEST_TARGET ?= $(BUILD_DIR)/$(APP_NAME)_td
 else
   $(error Invalid build type: $(BUILD))
 endif
+
+# Keep header dependencies in every build configuration.
+CFLAGS += -MMD -MP
 
 # Collect all source files and their object files
 SRCS := $(shell find $(SRC_DIR) -name *.c)
@@ -83,29 +86,13 @@ test:
 debug-test:
 	$(MAKE) BUILD=debug-test
 
-all:
-	@if [[ -e $(SRC_DIR)/main.c ]]; then \
-		$(MAKE) BUILD=debug; \
-		$(MAKE) BUILD=release; \
-		$(MAKE) BUILD=test; \
-		$(MAKE) BUILD=debug-test; \
-		echo "Builds completed. You can run the application with: ./build/release/$(APP_NAME)"; \
-		echo "You can run the debug build with: ./build/debug/$(APP_NAME)_d"; \
-		echo "You can run the test build with: ./build/tests/$(APP_NAME)_t"; \
-		echo "You can run the debug-test build with: ./build/debug-test/$(APP_NAME)_td"; \
-	else \
-		echo "No main.c found in $(SRC_DIR). Skipping debug and release builds."; \
-		$(MAKE) BUILD=test; \
-		$(MAKE) BUILD=debug-test; \
-		echo "Test builds completed. You can run the test build with: ./build/tests/$(APP_NAME)_t"; \
-		echo "You can run the debug-test build with: ./build/debug-test/$(APP_NAME)_td"; \
-	fi
+all: debug release test debug-test
 
 _all-exe: debug release debug-test test
 
 _all-text: test debug-test
 
-leak:
+leak: debug
 	@if [[ -e ./build/debug/$(APP_NAME)_d ]]; then \
 		ASAN_OPTIONS="detect_leaks=1" ./build/debug/$(APP_NAME)_d; \
 	else \
@@ -113,7 +100,7 @@ leak:
 		exit 1; \
 	fi
 
-leak-test:
+leak-test: debug-test
 	@if [[ -e ./build/debug-test/$(APP_NAME)_td ]]; then \
 		ASAN_OPTIONS="detect_leaks=1" ./build/debug-test/$(APP_NAME)_td; \
 	else \
@@ -121,7 +108,7 @@ leak-test:
 		exit 1; \
 	fi
 
-check:
+check: test
 	@if [[ -e ./build/tests/$(APP_NAME)_t ]]; then \
 		./build/tests/$(APP_NAME)_t; \
 	else \
@@ -130,18 +117,17 @@ check:
 	fi
 
 
-report:
-	@if [[ -e ./build/tests/$(APP_NAME)_t ]]; then \
-		./build/tests/$(APP_NAME)_t; \
-	else \
-		echo "Build the debug target first by running 'make test'."; \
-		exit 1; \
-	fi
-	./build/tests/$(APP_NAME)_t
+report: check
 	mkdir -p ./build/report/html
 	mkdir -p ./build/report/txt
 	gcovr -r . --html --html-details --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$' -o ./build/report/html/coverage_report.html
-	gcovr -r . --txt                 --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$'
+	gcovr -r . --txt --fail-under-line 100 --fail-under-branch 100 --fail-under-function 100 --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$' -o ./build/report/txt/coverage_report.txt
+	cat ./build/report/txt/coverage_report.txt
+	gcovr -r . --branches --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$'
+
+.PHONY: integration
+integration: release
+	python3 tests/cli-test.py ./build/release/$(APP_NAME)
 
 
 help:
@@ -161,7 +147,7 @@ help:
 
 
 clean:
-	$(RM) -rf $(BUILD_BASE_DIR) submission-report.md
+	$(RM) -rf $(BUILD_BASE_DIR)
 
 # Print the build configuration and variables for debugging build issues
 print:

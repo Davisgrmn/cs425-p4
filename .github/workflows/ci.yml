@@ -6,9 +6,10 @@ defaults:
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "main" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "main" ]
+  workflow_dispatch:
 
 jobs:
 
@@ -16,9 +17,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.13'
+    - name: Install coverage tools
+      run: pip install gcovr
     - name: make all
       run: make all
     - name: make check
       run: make check
+    - name: Check all supplied captures and CLI
+      run: make integration
+    - name: Require 100 percent coverage
+      run: make report
+    - name: make leak
+      run: make leak
     - name: make leak-test
       run: make leak-test

@@ -17,8 +17,6 @@ jobs:
     - name: Install gcovr from pip
       run: pip install gcovr
     - uses: actions/checkout@v4
-    - name: Build Project
-      run: make all
     - name: Create Submission Report
       run: ./scripts/create-submission-report.sh -m
     - name: GitHub Repo Info
@@ -38,6 +36,16 @@ jobs:
       with:
         args: -s -o submission-report.docx submission-report.md
 
+    - name: Upload submission files
+      uses: actions/upload-artifact@v4
+      with:
+        name: submission-report
+        path: |
+          submission-report.md
+          submission-report.docx
+        if-no-files-found: error
+
     - uses: stefanzweifel/git-auto-commit-action@v6
       with:
         commit_message: "Submission report created via GitHub Action"
+        file_pattern: submission-report.md submission-report.docx
