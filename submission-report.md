@@ -1,8 +1,8 @@
 # Submission Report
 
-- Submission generated at 2026-12-06 23:53:13 MST
+- Submission generated at 2026-12-06 23:53:33 MST
 
-- Machine info: Linux DGlenovo 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+- Machine info: Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
 
 ## Note to Students
 
@@ -212,45 +212,45 @@ The report generator stops on failed checks. Submit the generated
 
 ```text
 make BUILD=debug
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
-mkdir -p build/debug
-cc -g -O0 -DDEBUG -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c src/lab.c -o build/debug/lab.c.o
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 mkdir -p build/debug
 cc -g -O0 -DDEBUG -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c src/main.c -o build/debug/main.c.o
-cc -g -O0 -DDEBUG -fno-omit-frame-pointer -fsanitize=address -MMD -MP build/debug/lab.c.o build/debug/main.c.o -o build/debug/myapp_d -fsanitize=address
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+mkdir -p build/debug
+cc -g -O0 -DDEBUG -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c src/lab.c -o build/debug/lab.c.o
+cc -g -O0 -DDEBUG -fno-omit-frame-pointer -fsanitize=address -MMD -MP build/debug/main.c.o build/debug/lab.c.o -o build/debug/myapp_d -fsanitize=address
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 make BUILD=release
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
-mkdir -p build/release
-cc -Wall -Wextra -O2 -fPIE -Wformat -Wformat=2 -Wconversion -Wsign-conversion -Wimplicit-fallthrough -fstack-protector-strong -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-types -Werror=int-conversion -MMD -MP -c src/lab.c -o build/release/lab.c.o
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 mkdir -p build/release
 cc -Wall -Wextra -O2 -fPIE -Wformat -Wformat=2 -Wconversion -Wsign-conversion -Wimplicit-fallthrough -fstack-protector-strong -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-types -Werror=int-conversion -MMD -MP -c src/main.c -o build/release/main.c.o
-cc -Wall -Wextra -O2 -fPIE -Wformat -Wformat=2 -Wconversion -Wsign-conversion -Wimplicit-fallthrough -fstack-protector-strong -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-types -Werror=int-conversion -MMD -MP build/release/lab.c.o build/release/main.c.o -o build/release/myapp
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+mkdir -p build/release
+cc -Wall -Wextra -O2 -fPIE -Wformat -Wformat=2 -Wconversion -Wsign-conversion -Wimplicit-fallthrough -fstack-protector-strong -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-types -Werror=int-conversion -MMD -MP -c src/lab.c -o build/release/lab.c.o
+cc -Wall -Wextra -O2 -fPIE -Wformat -Wformat=2 -Wconversion -Wsign-conversion -Wimplicit-fallthrough -fstack-protector-strong -Werror=format-security -Werror=implicit -Werror=incompatible-pointer-types -Werror=int-conversion -MMD -MP build/release/main.c.o build/release/lab.c.o -o build/release/myapp
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 make BUILD=test
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
-mkdir -p build/tests
-cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP -c src/lab.c -o build/tests/lab.c.o
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 mkdir -p build/tests
 cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP -c src/main.c -o build/tests/main.c.o
-mkdir -p build/tests/harness/
-cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP -c tests/harness/unity.c -o build/tests/harness/unity.c.o
+mkdir -p build/tests
+cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP -c src/lab.c -o build/tests/lab.c.o
 mkdir -p build/tests/
 cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP -c tests/lab-test.c -o build/tests/lab-test.c.o
-cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP build/tests/lab.c.o build/tests/main.c.o build/tests/harness/unity.c.o build/tests/lab-test.c.o -o build/tests/myapp_t -fprofile-arcs -ftest-coverage -Wl,--wrap=calloc
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+mkdir -p build/tests/harness/
+cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP -c tests/harness/unity.c -o build/tests/harness/unity.c.o
+cc -g -O0 -DTEST -fprofile-arcs -ftest-coverage -MMD -MP build/tests/main.c.o build/tests/lab.c.o build/tests/lab-test.c.o build/tests/harness/unity.c.o -o build/tests/myapp_t -fprofile-arcs -ftest-coverage -Wl,--wrap=calloc
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 make BUILD=debug-test
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
-mkdir -p build/debug-test
-cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c src/lab.c -o build/debug-test/lab.c.o
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 mkdir -p build/debug-test
 cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c src/main.c -o build/debug-test/main.c.o
-mkdir -p build/debug-test/harness/
-cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c tests/harness/unity.c -o build/debug-test/harness/unity.c.o
+mkdir -p build/debug-test
+cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c src/lab.c -o build/debug-test/lab.c.o
 mkdir -p build/debug-test/
 cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c tests/lab-test.c -o build/debug-test/lab-test.c.o
-cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP build/debug-test/lab.c.o build/debug-test/main.c.o build/debug-test/harness/unity.c.o build/debug-test/lab-test.c.o -o build/debug-test/myapp_td -fsanitize=address -Wl,--wrap=calloc
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+mkdir -p build/debug-test/harness/
+cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP -c tests/harness/unity.c -o build/debug-test/harness/unity.c.o
+cc -g -O0 -DDEBUG -DTEST -fno-omit-frame-pointer -fsanitize=address -MMD -MP build/debug-test/main.c.o build/debug-test/lab.c.o build/debug-test/lab-test.c.o build/debug-test/harness/unity.c.o -o build/debug-test/myapp_td -fsanitize=address -Wl,--wrap=calloc
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 ```
 
 ---
@@ -259,9 +259,9 @@ make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
 
 ```text
 make BUILD=release
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 make[1]: 'build/release/myapp' is up to date.
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 python3 tests/cli-test.py ./build/release/myapp
 CLI and all five capture checks passed
 ```
@@ -272,9 +272,9 @@ CLI and all five capture checks passed
 
 ```text
 make BUILD=test
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 make[1]: 'build/tests/myapp_t' is up to date.
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 tests/lab-test.c:561:test_pcap_byte_orders_and_records:PASS
 tests/lab-test.c:562:test_pcap_invalid_headers:PASS
 tests/lab-test.c:563:test_pcap_truncated_records:PASS
@@ -296,34 +296,28 @@ OK
 mkdir -p ./build/report/html
 mkdir -p ./build/report/txt
 gcovr -r . --html --html-details --exclude-directories build/tests/harness --exclude '.*main\.c$' --exclude '.*test\.c$' -o ./build/report/html/coverage_report.html
-(INFO) Reading coverage data...
-(INFO) Writing coverage report...
 gcovr -r . --txt --fail-under-line 100 --fail-under-branch 100 --fail-under-function 100 --exclude-directories build/tests/harness --exclude '.*main\.c$' --exclude '.*test\.c$' -o ./build/report/txt/coverage_report.txt
-(INFO) Reading coverage data...
-(INFO) Writing coverage report...
 cat ./build/report/txt/coverage_report.txt
 ------------------------------------------------------------------------------
                            GCC Code Coverage Report
 Directory: .
 ------------------------------------------------------------------------------
-File                                       Lines    Exec  Cover   Missing
+File                                         Lines     Exec  Cover   Missing
 ------------------------------------------------------------------------------
-src/lab.c                                    279     279   100%
+src/lab.c                                      279      279   100%
 ------------------------------------------------------------------------------
-TOTAL                                        279     279   100%
+TOTAL                                          279      279   100%
 ------------------------------------------------------------------------------
 gcovr -r . --txt-metric branch --exclude-directories build/tests/harness --exclude '.*main\.c$' --exclude '.*test\.c$'
-(INFO) Reading coverage data...
-(INFO) Writing coverage report...
 ------------------------------------------------------------------------------
                            GCC Code Coverage Report
 Directory: .
 ------------------------------------------------------------------------------
-File                                    Branches   Taken  Cover   Missing
+File                                      Branches    Taken  Cover   Missing
 ------------------------------------------------------------------------------
-src/lab.c                                    172     172   100%
+src/lab.c                                      172      172   100%
 ------------------------------------------------------------------------------
-TOTAL                                        172     172   100%
+TOTAL                                          172      172   100%
 ------------------------------------------------------------------------------
 ```
 
@@ -333,9 +327,9 @@ TOTAL                                        172     172   100%
 
 ```text
 make BUILD=debug
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 make[1]: 'build/debug/myapp_d' is up to date.
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 Usage: myapp [-s] <capture>
 
   -s         print only the flow summary
@@ -348,9 +342,9 @@ Usage: myapp [-s] <capture>
 
 ```text
 make BUILD=debug-test
-make[1]: Entering directory '/home/davis/cs425/cs425-p4'
+make[1]: Entering directory '/home/runner/work/cs425-p4/cs425-p4'
 make[1]: 'build/debug-test/myapp_td' is up to date.
-make[1]: Leaving directory '/home/davis/cs425/cs425-p4'
+make[1]: Leaving directory '/home/runner/work/cs425-p4/cs425-p4'
 tests/lab-test.c:561:test_pcap_byte_orders_and_records:PASS
 tests/lab-test.c:562:test_pcap_invalid_headers:PASS
 tests/lab-test.c:563:test_pcap_truncated_records:PASS
@@ -1601,6 +1595,11 @@ int main(void)
 
 ## End of Report
 
-SHA-256 Hash of the report: 5694eda816c8ac2f51f19bb3e1d4cbe5e81af74c01c4f7abb8c591b1e047edb8
+SHA-256 Hash of the report: c971d1f39e9fadc91913b67c0122b677446bc06af390943cc65a372993a6d4f3
 
 Do not edit the generated report. Any changes will be reported as academic dishonesty
+---
+## GitHub Info
+- GitHub repo name: Davisgrmn/cs425-p4
+- The repository visibility is public.
+- The workflow was triggered by Davisgrmn
