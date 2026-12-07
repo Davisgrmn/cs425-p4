@@ -123,7 +123,7 @@ report: check
 	gcovr -r . --html --html-details --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$' -o ./build/report/html/coverage_report.html
 	gcovr -r . --txt --fail-under-line 100 --fail-under-branch 100 --fail-under-function 100 --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$' -o ./build/report/txt/coverage_report.txt
 	cat ./build/report/txt/coverage_report.txt
-	gcovr -r . --branches --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$'
+	gcovr -r . --txt-metric branch --exclude-directories build/tests/harness --exclude '.*main\.c$$' --exclude '.*test\.c$$'
 
 .PHONY: integration
 integration: release

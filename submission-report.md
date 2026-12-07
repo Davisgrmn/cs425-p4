@@ -1,6 +1,6 @@
 # Submission Report
 
-- Submission generated at 2026-12-06 23:51:38 MST
+- Submission generated at 2026-12-06 23:53:13 MST
 
 - Machine info: Linux DGlenovo 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
 
@@ -312,8 +312,7 @@ src/lab.c                                    279     279   100%
 ------------------------------------------------------------------------------
 TOTAL                                        279     279   100%
 ------------------------------------------------------------------------------
-gcovr -r . --branches --exclude-directories build/tests/harness --exclude '.*main\.c$' --exclude '.*test\.c$'
-(WARNING) Deprecated option --branches used, please use '--txt-metric branch' instead.
+gcovr -r . --txt-metric branch --exclude-directories build/tests/harness --exclude '.*main\.c$' --exclude '.*test\.c$'
 (INFO) Reading coverage data...
 (INFO) Writing coverage report...
 ------------------------------------------------------------------------------
@@ -1602,6 +1601,6 @@ int main(void)
 
 ## End of Report
 
-SHA-256 Hash of the report: 2139bf40cb8971165b15c9daef6623b5d211471c8becf4e91595904d600ced95
+SHA-256 Hash of the report: 5694eda816c8ac2f51f19bb3e1d4cbe5e81af74c01c4f7abb8c591b1e047edb8
 
 Do not edit the generated report. Any changes will be reported as academic dishonesty
